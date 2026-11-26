@@ -1,1 +1,4 @@
 qiskit>=1.0,<3.0
+qiskit-algorithms==0.4.0
+matplotlib>=3.8,<4.0
+pylatexenc>=2.10,<3.0
