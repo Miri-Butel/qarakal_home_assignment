@@ -114,6 +114,12 @@ def main() -> None:
         tasks, args.deadline
     )
     exact_classical = exact_probability_within_deadline(tasks, args.deadline)
+
+    print(f"Deadline: {args.deadline} hours")
+    print("\nExact reference")
+    print(f"  Classical exhaustive probability: {exact_classical:.8f}")
+    print(f"  Enumerated duration assignments:  {2 ** len(tasks)}")
+
     exact_quantum, base_leakage = exact_statevector_probability(
         state_preparation, registers
     )
@@ -123,12 +129,25 @@ def main() -> None:
             f"{exact_quantum:.12f} vs. {exact_classical:.12f}"
         )
 
+    print(f"  Statevector probability:           {exact_quantum:.8f}")
+    print(f"  Statevector qubits:                {state_preparation.num_qubits}")
+    print(f"  Statevector basis amplitudes:      {2 ** state_preparation.num_qubits}")
+    print(f"  Base A workspace leakage:          {base_leakage:.3e}")
+
     mc_estimate, mc_standard_error = monte_carlo_prob_within_deadline(
         tasks,
         deadline=args.deadline,
         n_samples=args.mc_samples,
         seed=args.seed,
-    )
+    )    
+    mc_absolute_error = abs(mc_estimate - exact_classical)
+
+    print("\nClassical Monte Carlo")
+    print(f"  Estimate:                          {mc_estimate:.8f}")
+    print(f"  Absolute error:                    {mc_absolute_error:.8f}")
+    print(f"  Standard error:                    {mc_standard_error:.8f}")
+    print(f"  Predicate evaluations:             {args.mc_samples}")
+
     iqae = run_iqae(
         tasks,
         deadline=args.deadline,
@@ -152,22 +171,6 @@ def main() -> None:
     a_and_a_dagger_calls = initial_a_calls + 2 * grover_q_calls
     deadline_oracle_calls = a_and_a_dagger_calls
     iqae_absolute_error = abs(iqae.estimation - exact_classical)
-    mc_absolute_error = abs(mc_estimate - exact_classical)
-
-    print(f"Deadline: {args.deadline} hours")
-    print("\nExact reference")
-    print(f"  Classical exhaustive probability: {exact_classical:.8f}")
-    print(f"  Enumerated duration assignments:  {2 ** len(tasks)}")
-    print(f"  Statevector probability:           {exact_quantum:.8f}")
-    print(f"  Statevector qubits:                {state_preparation.num_qubits}")
-    print(f"  Statevector basis amplitudes:      {2 ** state_preparation.num_qubits}")
-    print(f"  Base A workspace leakage:          {base_leakage:.3e}")
-
-    print("\nClassical Monte Carlo")
-    print(f"  Estimate:                          {mc_estimate:.8f}")
-    print(f"  Absolute error:                    {mc_absolute_error:.8f}")
-    print(f"  Standard error:                    {mc_standard_error:.8f}")
-    print(f"  Predicate evaluations:             {args.mc_samples}")
 
     print("\nIterative quantum amplitude estimation")
     print(f"  Estimate:                          {iqae.estimation:.8f}")
