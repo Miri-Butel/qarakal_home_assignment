@@ -1,0 +1,10 @@
+IQAE estimate: 0.79700747
+Confidence interval (95.0%): [0.79269235, 0.80132258]
+Estimated interval half-width: 0.00431512
+Target precision: 0.01000000
+Grover powers sampled: [0, 0, 2, 12]
+Sampler shots per circuit: 1000
+Grover Q applications: 14000
+Initial A applications: 4000
+A and A† applications in Q: 28000
+Total A/A† applications: 32000

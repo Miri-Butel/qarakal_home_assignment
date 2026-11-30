@@ -1,0 +1,2 @@
+Minimum code distance required: 11
+Estimated physical qubits required: 3374

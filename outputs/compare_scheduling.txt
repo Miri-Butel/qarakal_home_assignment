@@ -1,0 +1,34 @@
+Deadline: 7 hours
+
+Exact reference
+  Classical exhaustive probability: 0.79687500
+  Enumerated duration assignments:  32
+  Statevector probability:           0.79687500
+  Statevector qubits:                14
+  Statevector basis amplitudes:      16384
+  Base A workspace leakage:          3.731e-29
+
+Classical Monte Carlo
+  Estimate:                          0.79534000
+  Absolute error:                    0.00153500
+  Standard error:                    0.00127583
+  Predicate evaluations:             100000
+
+Iterative quantum amplitude estimation
+  Estimate:                          0.79700747
+  Absolute error:                    0.00013247
+  Confidence interval (95.0%):       [0.79269235, 0.80132258]
+  Estimated half-width / target:     0.00431512 / 0.01000000
+  Shots per IQAE circuit:            1000
+  Sampled Grover powers:             [0, 0, 2, 12]
+  Grover Q applications:             14000
+  Initial A applications:            4000
+  A and A† applications inside Q:     28000
+  Total A/A† applications:           32000
+  Deadline-oracle circuit calls:      32000
+  Maximum IQAE-query workspace leak: 2.740e-28
+  Exact value in confidence interval: True
+
+Shot-count context
+  Paper's conservative cumulative per-round bound: 570
+  This is a sufficient batch-size bound, not a minimum; smaller batches may require repeated rounds at the same Grover power.

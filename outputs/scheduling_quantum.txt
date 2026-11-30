@@ -1,0 +1,3 @@
+Total qubits used: 14
+Workspace leakage probability: 3.731e-29
+Quantum exact P(T <= 7): 0.796875

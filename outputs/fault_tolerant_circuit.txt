@@ -1,0 +1,8 @@
+Logical qubits:        14
+Total circuit depth:   1953
+T-depth:               739
+Clifford depth:        1221
+Total gate count:      3076
+Clifford gate count:   1743
+Non-Clifford (T/Tdg):  1333
+Full gate breakdown:   {'cx': 1276, 't': 694, 'tdg': 639, 'h': 332, 'x': 128, 's': 7}

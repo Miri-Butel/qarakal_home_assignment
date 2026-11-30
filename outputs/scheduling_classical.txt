@@ -1,0 +1,2 @@
+Probability total task time is at most 7 hours: 0.796875 (79.69%)
+Monte Carlo estimate of probability total task time is at most 7 hours: 0.795340 (79.53%) ± 0.001276 (standard error)

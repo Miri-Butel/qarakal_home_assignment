@@ -1,13 +1,15 @@
-# Qiskit scheduling probability estimation
+# Quantum scheduling home assignment
 
-This project includes a Bell-state starter example and a scheduling example that
-uses Qiskit circuits to estimate the probability that all tasks finish before a
-deadline. The scheduling IQAE runner reuses the state-preparation and reversible
-deadline-oracle circuits in `scheduling_quantum.py`.
+This project models a task-dependency scheduling problem and estimates the
+probability that all tasks finish by a deadline using classical and quantum
+methods. The quantum implementation uses Qiskit circuits and iterative quantum
+amplitude estimation (IQAE), with additional fault-tolerant resource and error
+correction estimates.
 
-## Setup (macOS)
+## Setup
 
-Create the project virtual environment:
+From the project directory, create and activate the virtual environment and
+install the listed dependencies:
 
 ```sh
 python3 -m venv .venv
@@ -16,56 +18,25 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-In VS Code, the workspace is configured to use `.venv`. If needed, select `.venv/bin/python` with **Python: Select Interpreter**.
+## Files and how to run
 
-## Run
+Run commands below with the virtual environment activated.
 
-With the virtual environment activated, the Bell-state example prepares
-$(|00\rangle + |11\rangle)/\sqrt{2}$ and prints its measurement probabilities:
+| File | Activation / contents |
+| --- | --- |
+| [tasks_data.py](tasks_data.py) | Shared task graph, duration probabilities, and default deadline; imported by the scripts. |
+| [scheduling_classical.py](scheduling_classical.py) | Run `python scheduling_classical.py` for exhaustive and Monte Carlo deadline-probability estimates. |
+| [scheduling_quantum.py](scheduling_quantum.py) | Run `python scheduling_quantum.py` for the quantum state-preparation circuit and reversible deadline oracle, with an exact verification example. |
+| [scheduling_iqae.py](scheduling_iqae.py) | Run `python scheduling_iqae.py` to estimate the deadline probability with IQAE; accepts deadline, precision, confidence, shots, and seed options. |
+| [compare_scheduling.py](compare_scheduling.py) | Run `python compare_scheduling.py` to compare classical exact/Monte Carlo and quantum statevector/IQAE results. |
+| [fault_tolerant_circuit.py](fault_tolerant_circuit.py) | Run `python fault_tolerant_circuit.py` to compile the oracle and print logical gate and circuit-depth resource estimates. |
+| [find_code_min_distance.py](find_code_min_distance.py) | Run `python find_code_min_distance.py` to estimate a QEC code distance and physical-qubit count using its configured error model and circuit estimates. |
+| [inspect_scheduling_oracle.ipynb](inspect_scheduling_oracle.ipynb) | Open in VS Code/Jupyter and run the cells to inspect and visualize the scheduling oracle and its statevector behavior. |
 
-```sh
-python main.py
-```
+## Tests
 
-Run iterative quantum amplitude estimation (IQAE) for the scheduling success
-probability:
+The `tests/` folder contains deterministic tests for probability agreement, clean oracle workspace, and deadline boundary cases. Run with `python -m unittest discover -s tests -v`.
 
-```sh
-python scheduling_iqae.py
-```
+## Outputs
 
-This runs IQAE only, targeting additive precision $0.01$ at 95% confidence by
-default. `StatevectorSampler` evolves ideal circuits but still samples a finite
-number of outcomes per circuit. `--shots` controls the batch size, not a
-minimum required by IQAE: with fewer shots, the algorithm may repeat a Grover
-power more times to accumulate enough data. For these defaults, the paper's
-conservative sufficient cumulative batch bound is about 570 shots per round;
-this is not a minimum.
-
-Options can be changed, for example:
-
-```sh
-python scheduling_iqae.py --deadline 7 --epsilon 0.01 --alpha 0.05 --shots 500 --seed 42
-```
-
-Run all scheduling estimators and compare their results with the exact
-probability, including errors and query/evaluation counts:
-
-```sh
-python compare_scheduling.py --deadline 7 --epsilon 0.01 --alpha 0.05 --shots 1000 --mc-samples 100000 --seed 42
-```
-
-This comparison includes classical exhaustive enumeration, classical Monte
-Carlo, exact statevector simulation, and IQAE. The IQAE report distinguishes
-Grover $Q$ applications, initial $A$ applications, and total $A/A^\dagger$
-applications. The classical Monte Carlo count is the number of sampled
-schedule/predicate evaluations.
-
-The project uses `qiskit-algorithms` 0.4.0 for IQAE and Qiskit's built-in
-`StatevectorSampler`; Aer is not required.
-
-Run the deterministic circuit and boundary-case tests with:
-
-```sh
-python -m unittest discover -s tests -v
-```
+The `outputs/` folder contains output files from scripts that report results, using the default arguments. Each output file has the same name as its script. The scripts defaultly print results to the terminal.
