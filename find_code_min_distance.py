@@ -1,7 +1,7 @@
 P_PHYS = 0.001  # fixed physical error rate
 DESIRED_FAIL_PROB = 0.01  # desired logical error probability
-CODE_PREFACTOR = 0.03  # TODO: add source
-CODE_P_TH = 0.01  # TODO: add source
+CODE_PREFACTOR = 0.1  # Fowler & Gidney (2018)
+CODE_P_TH = 0.01  # Fowler & Gidney (2018)
 MAX_CODE_DISTANCE = 1000  # maximum code distance to search for
 
 
